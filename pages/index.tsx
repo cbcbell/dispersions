@@ -36,7 +36,7 @@ const StickyWork = ({ work }: { work: Artwork }) => {
         alignItems: 'center',
       }}
     >
-      <Link href={`/works/${work.worklist}`} passHref>
+      <Link href={`/works/${work.worklist}`} passHref legacyBehavior>
         <Grid
           as="a"
           /* @ts-expect-error Theme UI doesn't use <a> types */
@@ -284,7 +284,7 @@ const Exhibition = ({ works }: { works: Record<string, Artwork> }) => (
       <Work work={works.fourFour} />
     </Grid>
     <Box sx={{ textAlign: 'center', pb: [5, 6] }}>
-      <NextLink href="/works" passHref>
+      <NextLink href="/works" passHref legacyBehavior>
         <Button
           as="a"
           variant="outlineLg"

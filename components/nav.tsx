@@ -21,13 +21,13 @@ const Nav = () => (
       },
     }}
   >
-    <Link href="/" passHref>
+    <Link href="/" passHref legacyBehavior>
       <NavLink>Exhibition</NavLink>
     </Link>
-    <Link href="/works" passHref>
+    <Link href="/works" passHref legacyBehavior>
       <NavLink>Works</NavLink>
     </Link>
-    <Link href="/artist" passHref>
+    <Link href="/artist" passHref legacyBehavior>
       <NavLink>Artist</NavLink>
     </Link>
   </Flex>

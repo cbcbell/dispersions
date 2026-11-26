@@ -23,7 +23,7 @@ const Works = ({ works }: { works: Array<Artwork> }) => (
       </Grid>
     </Container>
     <Box sx={{ textAlign: 'center', pb: [5, 6] }}>
-      <NextLink href="/works" passHref>
+      <NextLink href="/works" passHref legacyBehavior>
         <Button
           as="a"
           variant="outlineLg"
