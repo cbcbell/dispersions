@@ -90,10 +90,9 @@ const InquireForm = ({ work }: { work: Artwork }) => {
         Works begin at $10k USD.
       </Text>
       <Work work={work} />
-      <Box
-        as="form"
+      <form
         onSubmit={handleSubmit}
-        sx={{ display: 'flex', flexDirection: 'column' }}
+        style={{ display: 'flex', flexDirection: 'column' }}
       >
         <input type="hidden" name="worklist" value={work.worklist} />
         <Field label="Name">
@@ -118,7 +117,7 @@ const InquireForm = ({ work }: { work: Artwork }) => {
         >
           Submit inquiry
         </Button>
-      </Box>
+      </form>
     </>
   )
 }

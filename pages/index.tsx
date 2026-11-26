@@ -1,7 +1,10 @@
 import { Grid, Box, Button, Flex, Container, Text, Heading } from 'theme-ui'
 import Image from 'next/image'
 import NextLink from 'next/link'
-import Vimeo from '@u-wave/react-vimeo'
+import type { ComponentType } from 'react'
+import VimeoPlayer from '@u-wave/react-vimeo'
+
+const Vimeo = VimeoPlayer as unknown as ComponentType<VimeoPlayer['props']>
 import Meta from '@/components/meta'
 import BGImg from '@/components/bg-img'
 import Video from '@/components/video'

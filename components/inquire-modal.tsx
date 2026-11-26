@@ -1,10 +1,12 @@
-import Modal from 'react-modal'
+import type { ComponentType } from 'react'
+import ReactModal from 'react-modal'
 import defaultTheme from '@/lib/theme'
 import { IconButton } from 'theme-ui'
 import { Cross } from '@/components/icons'
 import InquireForm from '@/components/inquire-form'
 
-Modal.setAppElement('#__next')
+const Modal = ReactModal as unknown as ComponentType<ReactModal.Props>
+ReactModal.setAppElement('#__next')
 
 const theme = JSON.parse(JSON.stringify(defaultTheme))
 
