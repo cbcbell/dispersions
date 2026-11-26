@@ -61,7 +61,6 @@ const Work = ({ work, prev, next }: Props) => {
         )}
       </Meta>
       <Head>
-        <link rel="preconnect" href="https://d1wa56x8uvnqfp.cloudfront.net" />
         <script
           key="work_json"
           type="application/ld+json"

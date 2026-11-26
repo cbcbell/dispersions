@@ -4,7 +4,7 @@ module.exports = withMDX({
   swcMinify: true,
   pageExtensions: ['js', 'ts', 'tsx', 'mdx'],
   images: {
-    domains: ['d1wa56x8uvnqfp.cloudfront.net'],
+    domains: ['s3.us-west-001.backblazeb2.com'],
   },
   redirects: async function () {
     return [
@@ -16,22 +16,20 @@ module.exports = withMDX({
     ]
   },
   rewrites: async function () {
-    return [
-      {
-        source: '/artist/:path*',
-        destination:
-          'https://d1wa56x8uvnqfp.cloudfront.net/dispersions-artist/:path*',
-      },
-      {
-        source: '/excerpts/:path*',
-        destination:
-          'https://d1wa56x8uvnqfp.cloudfront.net/dispersions-excerpts/:path*',
-      },
-      {
-        source: '/worklist/:path*',
-        destination:
-          'https://d1wa56x8uvnqfp.cloudfront.net/dispersions-worklist/:path*',
-      },
-    ]
+    return ['artist', 'excerpts', 'worklist'].map(dir => ({
+      source: `/${dir}/:path*`,
+      destination: `https://s3.us-west-001.backblazeb2.com/cbcampbell-dispersions/dispersions-${dir}/:path*`,
+    }))
+  },
+  headers: async function () {
+    return ['artist', 'excerpts', 'worklist'].map(dir => ({
+      source: `/${dir}/:path*`,
+      headers: [
+        {
+          key: 'Cache-Control',
+          value: 'public, max-age=31536000, immutable',
+        },
+      ],
+    }))
   },
 })

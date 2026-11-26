@@ -37,7 +37,7 @@ export const formatDimsIn = (work: Artwork): string =>
 
 export const imageUrl = (path: string): string => {
   return (
-    'https://d1wa56x8uvnqfp.cloudfront.net' +
+    'https://s3.us-west-001.backblazeb2.com/cbcampbell-dispersions' +
     path.replace(/^\//, '/dispersions-')
   )
 }
