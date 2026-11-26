@@ -9,6 +9,7 @@ import Image, { ImageProps } from 'next/image'
 
 const BGImg = ({
   gradient,
+  style,
   ...props
 }: ImageProps & {
   gradient?: string
@@ -37,7 +38,7 @@ const BGImg = ({
           },
         }
         : {}),
-      '> span': { height: '100%', width: '100%' },
+      '> img': { height: '100%', width: '100%' },
       '~ *': { position: 'relative' },
     }}
   >
@@ -45,9 +46,14 @@ const BGImg = ({
     {/* eslint-disable-next-line jsx-a11y/alt-text */}
     <Image
       placeholder="blur"
-      layout="responsive"
-      objectFit="cover"
-      objectPosition="center"
+      sizes="100vw"
+      style={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        objectPosition: 'center',
+        ...style,
+      }}
       {...props}
     />
   </Box>
