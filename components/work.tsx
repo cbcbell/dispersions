@@ -10,6 +10,7 @@ const Work = ({ work, img = 0 }: Props) => {
     <NextLink href={`/works/${work.worklist}`} passHref legacyBehavior>
       <Link
         sx={{
+          minWidth: 0,
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'flex-end',
@@ -28,7 +29,11 @@ const Work = ({ work, img = 0 }: Props) => {
             placeholder="blur"
             alt={cover.caption}
             sizes="25vw"
-            objectFit="contain"
+            style={{
+              width: '100%',
+              height: 'auto',
+              objectFit: 'contain',
+            }}
           />
         ) : (
           <Box sx={{ width: '100%', pb: '100%', bg: 'sunken' }} />
