@@ -61,7 +61,11 @@ const StickyWork = ({ work }: { work: Artwork }) => {
               {...cover}
               placeholder="blur"
               alt={cover.caption}
-              objectFit="contain"
+              style={{
+                width: '100%',
+                height: 'auto',
+                objectFit: 'contain',
+              }}
             />
           )}
           <Box>
@@ -112,9 +116,12 @@ const Waterfall = ({ children }: { children: any }) => {
           // '&:nth-of-type(3)': {
           //   mr: [null, -4, -5],
           // },
-          '> span, > img': {
-            // maxWidth: ['100%', '400px !important'],
+          '> img': {
+            width: 'auto',
+            height: 'auto',
+            maxWidth: '100%',
             maxHeight: ['50vh', 400, 512],
+            objectFit: 'contain',
             mx: 'auto !important',
           },
         },
